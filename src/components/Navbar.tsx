@@ -103,7 +103,7 @@ export function Navbar({ onNavigateSection, isSubpage = false }: NavbarProps) {
           aria-label="Purab — Back to top"
         >
           <img
-            src="/assets/aistudio/b11d25f1-611b-44b3-a239-483d21c5aa0e_77ee51e5.png"
+            src="./assets/aistudio/b11d25f1-611b-44b3-a239-483d21c5aa0e_77ee51e5.png"
             alt="Purab logo"
             referrerPolicy="no-referrer"
             className="h-9 w-9 rounded-full object-cover object-top border border-[#B8FF32]/50 transition-transform duration-200 group-hover:scale-105"

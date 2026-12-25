@@ -90,8 +90,8 @@ export const SITE_CONFIG = {
   ],
   assets: {
     portrait: 'https://i.ibb.co/Kp787q0q/b11d25f1-611b-44b3-a239-483d21c5aa0e.png',
-    portraitFallback: '/assets/aistudio/b11d25f1-611b-44b3-a239-483d21c5aa0e_77ee51e5.png',
-    aboutWorkstation: '/src/assets/images/about_editor_workstation_1798196506406.jpg',
+    portraitFallback: './assets/aistudio/b11d25f1-611b-44b3-a239-483d21c5aa0e_77ee51e5.png',
+    aboutWorkstation: './src/assets/images/about_editor_workstation_1798196506406.jpg',
   },
   contact: {
     name: 'Purab',
@@ -193,7 +193,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Urban Living: UGF Flat Tour',
     category: 'REAL ESTATE EDITS',
     categoryLabel: 'REAL ESTATE EDITS',
-    thumbnail: '/src/assets/images/portfolio_property_reel_1798196506443.jpg',
+    thumbnail: './src/assets/images/portfolio_property_reel_1798196506443.jpg',
     videoUrl:
       'https://d2b6stxjw39da8.cloudfront.net/80lol%2Ffile%2Ff497125aeb9714cd74f2de028cc117b0_5761b3b1ceb73d2c8944c97468ea201f.mp4?response-content-disposition=inline%3Bfilename%3D%22f497125aeb9714cd74f2de028cc117b0_5761b3b1ceb73d2c8944c97468ea201f.mp4%22%3B&response-content-type=video%2Fmp4&Expires=1798222427&Signature=WzSGpS1CWXy8M3RGl3ynTFiID0bM6W~KstidEFrA0~4boni07pwLMCs3E3fjt3zadl~CQ~PWVuwaZia370OXPA7xIw1stOYGbX1bnKollSbOEihD~tQNLxFXbDtIgRBzk1RIVxSgDOGZB8kNoUlRF2T2WoUr0LBStrOqitTIP1Xfs3395JpFKr8EWsuS88aKjdKszCfkQDV-ErdHXCTQ1LhTWEs-zm3N0LaZsLME3Vbhwb7PX~J3oeza6spI3v07q2GmNsH9~4HhfFhGfTXGisY6xe0~8P56CESrgRm-YbuZuBL~NmrF7D2BkqVwHh71DSuJhkdVaIsQcVktK1XJlA__&Key-Pair-Id=APKAJT5WQLLEOADKLHBQ',
     summary:
@@ -206,7 +206,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'EVM to Strong Room: A 3D Story',
     category: '3D & MOTION GRAPHICS',
     categoryLabel: '3D & MOTION GRAPHICS',
-    thumbnail: '/src/assets/images/portfolio_motion_graphics_1798196506023.jpg',
+    thumbnail: './src/assets/images/portfolio_motion_graphics_1798196506023.jpg',
     videoUrl:
       'https://d2fy7spvltzu3v.cloudfront.net/9swol%2Ffile%2Fd194c9a48fe657e3b21f6e558ed86686_cc02dfeffbf052c653709d19783d1a54.mp4?response-content-disposition=inline%3Bfilename%3D%22d194c9a48fe657e3b21f6e558ed86686_cc02dfeffbf052c653709d19783d1a54.mp4%22%3B&response-content-type=video%2Fmp4&Expires=1798222831&Signature=I65WGzJlpXRESiDlggzSiLBLFqMQIL9sA622~Rpb1E6q~JN1XxP7Fc3xcv3lErVLYLP67iy~nVp17q0cs3PRBbPofjZevqJxTsFHuaEK0i5SzagQp5pU~F8DOh0w9NV09O6zdpnmFGZkNf9WEwot3-~oiTTLXUo2gfSaVExzTE3QCPkWptjPLyVTr2jjos7R9zi94jgn56Z3Yiqlq1gulN1bRv5cguLKD6Iw4zu83KtwvJ3YFz7EvtuAffDPYkQZJZaf6FR-XemZVOo5TCdVQNuladsKhPf1FNJctXVKoh7L0R0wJ7HPjifdEvudi0r9ueDQmraCXhasB7LztJLqaw__&Key-Pair-Id=APKAJT5WQLLEOADKLHBQ',
     summary:
@@ -219,7 +219,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'The Journey: Rango Trolley Film',
     category: 'CINEMATIC STORY EDITS',
     categoryLabel: 'CINEMATIC STORY EDITS',
-    thumbnail: '/src/assets/images/portfolio_cinematic_edit_1798196507096.jpg',
+    thumbnail: './src/assets/images/portfolio_cinematic_edit_1798196507096.jpg',
     videoUrl: 'https://cdn.savedly.net/wqynhhwz',
     summary:
       'Cinematic brand story film edit for Rango Trolley.',
@@ -231,7 +231,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Virtual Presenter: Mobile Cover Wholesale',
     category: 'AI-GENERATED EDITS',
     categoryLabel: 'AI-GENERATED EDITS',
-    thumbnail: '/src/assets/images/portfolio_ai_generated_edits_1798198753257.jpg',
+    thumbnail: './src/assets/images/portfolio_ai_generated_edits_1798198753257.jpg',
     videoUrl: 'https://cdn.savedly.net/9xh6hvfh',
     summary:
       'AI-generated virtual presenter video edit for Mobile Cover Wholesale.',
@@ -243,7 +243,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Amar Bakery: Store Spotlight',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: '/src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
     videoUrl: 'https://cdn.savedly.net/8vucrvxv',
     summary:
       'Presenter-led store spotlight video edit showcasing Amar Bakery.',
@@ -255,7 +255,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Market Insight: Jio IPO',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: '/src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
     videoUrl: 'https://streamable.com/fyjihq',
     summary:
       'Presenter-led market insight video edit covering the Jio IPO.',
@@ -267,7 +267,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Samsung S25 Offer Campaign',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: '/src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
     videoUrl: 'https://cdn.savedly.net/kkxh74hf',
     summary:
       'Presenter-led campaign edit for the Samsung S25 offer.',
@@ -279,7 +279,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Street Food Stories',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: '/src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
     videoUrl: 'https://cdn.savedly.net/cr66h5ww',
     summary:
       'Presenter-led and interview-style visual story highlighting street food.',
@@ -291,7 +291,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Inside Aahar Expo',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: '/src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
     videoUrl: 'https://cdn.savedly.net/2nmh7tm3',
     summary:
       'Event coverage and presenter-led walkthrough from Inside Aahar Expo.',
@@ -303,7 +303,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Royal Silver: A Style Edit',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: '/src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
     videoUrl: 'https://cdn.savedly.net/y8rauv47',
     summary:
       'Beat-synced music and transition style edit for Royal Silver.',
@@ -315,7 +315,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Colours of Elegance',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: '/src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
     videoUrl: 'https://cdn.savedly.net/wxntm4qc',
     summary:
       'Stylized transition and rhythm edit titled Colours of Elegance.',
@@ -327,7 +327,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Amar Bakery: Launch Highlights',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: '/src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
     videoUrl: 'https://cdn.savedly.net/59wmttuk',
     summary:
       'Dynamic launch highlight reel for Amar Bakery.',
@@ -339,7 +339,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Rango Backpack: Detail Showcase',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: '/src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
     videoUrl: 'https://cdn.savedly.net/wckt8wc4',
     summary:
       'Fast-paced detail showcase edit featuring the Rango Backpack.',
@@ -351,7 +351,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Wholesale Bag Deals',
     category: 'PRODUCT EDITS',
     categoryLabel: 'PRODUCT EDITS',
-    thumbnail: '/src/assets/images/portfolio_product_edits_1798198753204.jpg',
+    thumbnail: './src/assets/images/portfolio_product_edits_1798198753204.jpg',
     videoUrl: 'https://cdn.savedly.net/jz6sgth5',
     summary:
       'Product showcase edit highlighting Wholesale Bag Deals.',
@@ -399,7 +399,7 @@ export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
       "Purab understood our brand's vibe perfectly. The videos he created showcased our food and ambience beautifully. His editing made our content more engaging and gave our business a more professional look. Great creativity and attention to detail!",
     clientName: 'Amar Bakery By Raju',
     clientRole: '@amarbakery.byraju',
-    avatarUrl: '/assets/aistudio/683728458_18106168598504719_4085343530296914966_n_da907e01.jpg',
+    avatarUrl: './assets/aistudio/683728458_18106168598504719_4085343530296914966_n_da907e01.jpg',
     isPlaceholder: false,
   },
   {
@@ -412,7 +412,7 @@ export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
       'Working with Purab was a great experience. He knows how to turn simple product footage into stylish and eye-catching edits. The transitions, music selection and overall presentation were exactly what our brand needed. Highly recommended!',
     clientName: 'Laxmi Jain Gaarments',
     clientRole: '@laxmijaingaarments',
-    avatarUrl: '/assets/aistudio/728772132_17997482678971237_8655586638219997987_n_758d06d2.jpg',
+    avatarUrl: './assets/aistudio/728772132_17997482678971237_8655586638219997987_n_758d06d2.jpg',
     avatarFit: 'contain',
     isPlaceholder: false,
   },
@@ -426,7 +426,7 @@ export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
       'Purab did an excellent job showcasing our bags through creative video edits. He highlighted the product details, quality and overall design in a very appealing way. His work helped us present our products more professionally. Looking forward to working together again!',
     clientName: 'Rango Bags',
     clientRole: '@rango.bags',
-    avatarUrl: '/assets/aistudio/590383723_18067549658624787_3552604976116837695_n_e5be1613.jpg',
+    avatarUrl: './assets/aistudio/590383723_18067549658624787_3552604976116837695_n_e5be1613.jpg',
     isPlaceholder: false,
   },
 ];
