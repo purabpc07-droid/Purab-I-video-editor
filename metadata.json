@@ -1,0 +1,6 @@
+{
+  "name": "Purab | Professional Video Editor",
+  "description": "Professional video editing, motion graphics, cinematic storytelling and creative visual content by Purab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
