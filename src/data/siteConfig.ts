@@ -193,7 +193,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Urban Living: UGF Flat Tour',
     category: 'REAL ESTATE EDITS',
     categoryLabel: 'REAL ESTATE EDITS',
-    thumbnail: './src/assets/images/portfolio_property_reel_1798196506443.jpg',
+    thumbnail: './videos/posters/urban-living-ugf-flat-tour.jpg',
     videoUrl: './videos/urban-living-ugf-flat-tour.mp4',
     summary:
       'Real estate property walkthrough edit showcasing a brand new UGF flat with smooth pacing, crisp framing, and clean sound design.',
@@ -205,7 +205,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'EVM to Strong Room: A 3D Story',
     category: '3D & MOTION GRAPHICS',
     categoryLabel: '3D & MOTION GRAPHICS',
-    thumbnail: './src/assets/images/portfolio_motion_graphics_1798196506023.jpg',
+    thumbnail: './videos/posters/evm-to-strong-room-3d-story.jpg',
     videoUrl: './videos/evm-to-strong-room-3d-story.mp4',
     summary:
       '3D motion graphics story edit illustrating the journey from EVM voting to the strong room with animated titles and dynamic visual polish.',
@@ -217,7 +217,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'The Journey: Rango Trolley Film',
     category: 'CINEMATIC STORY EDITS',
     categoryLabel: 'CINEMATIC STORY EDITS',
-    thumbnail: './src/assets/images/portfolio_cinematic_edit_1798196507096.jpg',
+    thumbnail: './videos/posters/the-journey-rango-trolley-film.jpg',
     videoUrl: './videos/the-journey-rango-trolley-film.mp4',
     summary:
       'Cinematic brand story film edit for Rango Trolley.',
@@ -229,7 +229,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Virtual Presenter: Mobile Cover Wholesale',
     category: 'AI-GENERATED EDITS',
     categoryLabel: 'AI-GENERATED EDITS',
-    thumbnail: './src/assets/images/portfolio_ai_generated_edits_1798198753257.jpg',
+    thumbnail: './videos/posters/virtual-presenter-mobile-cover-wholesale.jpg',
     videoUrl: './videos/virtual-presenter-mobile-cover-wholesale.mp4',
     summary:
       'AI-generated virtual presenter video edit for Mobile Cover Wholesale.',
@@ -241,7 +241,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Amar Bakery: Store Spotlight',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './videos/posters/amar-bakery-store-spotlight.jpg',
     videoUrl: './videos/amar-bakery-store-spotlight.mp4',
     summary:
       'Presenter-led store spotlight video edit showcasing Amar Bakery.',
@@ -253,7 +253,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Market Insight: Jio IPO',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './videos/posters/market-insight-jio-ipo.jpg',
     videoUrl: './videos/market-insight-jio-ipo.mp4',
     summary:
       'Presenter-led market insight video edit covering the Jio IPO.',
@@ -265,7 +265,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Samsung S25 Offer Campaign',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './videos/posters/samsung-s25-offer-campaign.jpg',
     videoUrl: './videos/samsung-s25-offer-campaign.mp4',
     summary:
       'Presenter-led campaign edit for the Samsung S25 offer.',
@@ -277,7 +277,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Street Food Stories',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './videos/posters/street-food-stories.jpg',
     videoUrl: './videos/street-food-stories.mp4',
     summary:
       'Presenter-led and interview-style visual story highlighting street food.',
@@ -289,7 +289,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Inside Aahar Expo',
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
-    thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
+    thumbnail: './videos/posters/inside-aahar-expo.jpg',
     videoUrl: './videos/inside-aahar-expo.mp4',
     summary:
       'Event coverage and presenter-led walkthrough from Inside Aahar Expo.',
@@ -301,7 +301,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Royal Silver: A Style Edit',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './videos/posters/royal-silver-style-edit.jpg',
     videoUrl: './videos/royal-silver-style-edit.mp4',
     summary:
       'Beat-synced music and transition style edit for Royal Silver.',
@@ -313,7 +313,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Colours of Elegance',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './videos/posters/colours-of-elegance.jpg',
     videoUrl: './videos/colours-of-elegance.mp4',
     summary:
       'Stylized transition and rhythm edit titled Colours of Elegance.',
@@ -325,7 +325,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Amar Bakery: Launch Highlights',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './videos/posters/amar-bakery-launch-highlights.jpg',
     videoUrl: './videos/amar-bakery-launch-highlights.mp4',
     summary:
       'Dynamic launch highlight reel for Amar Bakery.',
@@ -337,7 +337,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Rango Backpack: Detail Showcase',
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
-    thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
+    thumbnail: './videos/posters/rango-backpack-detail-showcase.jpg',
     videoUrl: './videos/rango-backpack-detail-showcase.mp4',
     summary:
       'Fast-paced detail showcase edit featuring the Rango Backpack.',
@@ -349,7 +349,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Wholesale Bag Deals',
     category: 'PRODUCT EDITS',
     categoryLabel: 'PRODUCT EDITS',
-    thumbnail: './src/assets/images/portfolio_product_edits_1798198753204.jpg',
+    thumbnail: './videos/posters/wholesale-bag-deals.jpg',
     videoUrl: './videos/wholesale-bag-deals.mp4',
     summary:
       'Product showcase edit highlighting Wholesale Bag Deals.',

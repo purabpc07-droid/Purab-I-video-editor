@@ -129,23 +129,12 @@ export function Portfolio({ onOpenCategory }: PortfolioProps) {
                   className="group relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-2xl border border-[#292929] bg-[#151515] text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#B8FF32] focus-visible:outline-2 focus-visible:outline-[#B8FF32] cursor-pointer"
                   aria-label={`Open all ${project.categoryLabel} works`}
                 >
-                  {embed?.type === 'video' && !hasFailed ? (
-                    <video
-                      src={`${embed.src}#t=0.5`}
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      onError={() =>
-                        setFailedImages((prev) => ({ ...prev, [project.id]: true }))
-                      }
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  ) : !hasFailed ? (
+                  {!hasFailed ? (
                     <img
                       src={previewImgSrc}
                       alt={`${project.title} — ${project.categoryLabel}`}
                       referrerPolicy="no-referrer"
+                      decoding="async"
                       onError={(e) => {
                         if (previewImgSrc !== project.thumbnail && e.currentTarget.src !== project.thumbnail) {
                           e.currentTarget.src = project.thumbnail;

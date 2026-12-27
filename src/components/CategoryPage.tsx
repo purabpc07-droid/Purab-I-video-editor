@@ -166,23 +166,12 @@ export function CategoryPage({
                   aria-label={`Play preview for ${project.title}`}
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0D0D0D]">
-                    {embed?.type === 'video' && !hasFailed ? (
-                      <video
-                        src={`${embed.src}#t=0.5`}
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [project.id]: true }))
-                        }
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
-                    ) : !hasFailed ? (
+                    {!hasFailed ? (
                       <img
                         src={previewImgSrc}
                         alt={project.title}
                         referrerPolicy="no-referrer"
+                        decoding="async"
                         onError={(e) => {
                           if (previewImgSrc !== project.thumbnail && e.currentTarget.src !== project.thumbnail) {
                             e.currentTarget.src = project.thumbnail;

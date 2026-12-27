@@ -110,6 +110,7 @@ export function ProjectModal({ project, onClose, onDiscussProject }: ProjectModa
                 <video
                   ref={videoRef}
                   src={embed.src}
+                  poster={project.thumbnail}
                   autoPlay
                   playsInline
                   controls
