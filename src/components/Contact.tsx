@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  AlertCircle,
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
   Loader2,
   Mail,
   MessageCircle,
@@ -35,9 +36,20 @@ interface ContactProps {
 type SubmissionState =
   | { status: 'idle' }
   | { status: 'submitting' }
-  | { status: 'success'; message: string }
-  | { status: 'unconfigured'; message: string }
-  | { status: 'error'; message: string };
+  | { status: 'success'; message: string; whatsappUrl: string }
+  | { status: 'ready'; message: string; draftText: string };
+
+function formatInquiryMessage(
+  name: string,
+  senderEmail: string,
+  type: string,
+  body: string
+): string {
+  const cleanName = name.trim() || '...';
+  const cleanEmail = senderEmail.trim() || 'not provided';
+  const cleanBody = body.trim() || "I'd like to discuss a video editing project with you.";
+  return `Hi Purab!\n\nName: ${cleanName}\nEmail: ${cleanEmail}\nProject Type: ${type}\n\nMessage:\n${cleanBody}`;
+}
 
 export function Contact({ selectedProjectType }: ContactProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -49,6 +61,7 @@ export function Contact({ selectedProjectType }: ContactProps) {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submission, setSubmission] = useState<SubmissionState>({ status: 'idle' });
   const [emailBackendConfigured, setEmailBackendConfigured] = useState<boolean | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (selectedProjectType) {
@@ -99,6 +112,19 @@ export function Contact({ selectedProjectType }: ContactProps) {
       return;
     }
 
+    const formattedDraft = formatInquiryMessage(fullName, email, projectType, message);
+    const whatsappHref = buildWhatsappUrl(formattedDraft);
+
+    if (emailBackendConfigured !== true) {
+      setSubmission({
+        status: 'ready',
+        draftText: formattedDraft,
+        message:
+          'Your query is ready to send! Tap both buttons below to send it directly to Purab on WhatsApp and Email.',
+      });
+      return;
+    }
+
     setSubmission({ status: 'submitting' });
 
     try {
@@ -118,7 +144,10 @@ export function Contact({ selectedProjectType }: ContactProps) {
       if (response.ok && payload?.ok) {
         setSubmission({
           status: 'success',
-          message: payload.message || 'Thank you! Your message has been sent.',
+          message:
+            payload.message ||
+            'Your query has been sent to Purab by email. For a faster reply, send it on WhatsApp too!',
+          whatsappUrl: whatsappHref,
         });
         setFullName('');
         setEmail('');
@@ -129,40 +158,46 @@ export function Contact({ selectedProjectType }: ContactProps) {
 
       if (payload?.fieldErrors && typeof payload.fieldErrors === 'object') {
         setFieldErrors(payload.fieldErrors);
+        setSubmission({ status: 'idle' });
+        return;
       }
 
       if (response.status === 503 || payload?.configured === false) {
         setEmailBackendConfigured(false);
-        setSubmission({
-          status: 'unconfigured',
-          message:
-            payload?.error ||
-            'Automated email delivery is not configured yet. Your message was not submitted—please send it directly via WhatsApp or Email below.',
-        });
-        return;
       }
 
       setSubmission({
-        status: 'error',
+        status: 'ready',
+        draftText: formattedDraft,
         message:
-          payload?.error ||
-          'Something went wrong while sending your message. Please use WhatsApp or Email directly below.',
+          'Direct email delivery is unavailable right now. Tap both buttons below to send your query directly to Purab on WhatsApp and Email.',
       });
     } catch {
       setSubmission({
-        status: 'error',
+        status: 'ready',
+        draftText: formattedDraft,
         message:
-          'Unable to reach the server right now. Please send your inquiry directly via WhatsApp, Email, or Phone.',
+          'Your query is ready to send! Tap both buttons below to send it directly to Purab on WhatsApp and Email.',
       });
     }
   };
 
-  const prefilledDraftText = `Hi Purab! My name is ${fullName.trim() || '...'} (${email.trim() || 'no email provided'}).\nProject Type: ${projectType}\n\n${message.trim() || "I'd like to discuss a video editing project with you."}`;
+  const prefilledDraftText = formatInquiryMessage(fullName, email, projectType, message);
   const draftWhatsappUrl = buildWhatsappUrl(prefilledDraftText);
   const draftMailtoUrl = buildMailtoUrl(
     `Video Editing Inquiry — ${projectType}`,
     prefilledDraftText
   );
+
+  const handleCopyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(prefilledDraftText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts.
+    }
+  };
 
   return (
     <section
@@ -272,15 +307,13 @@ export function Contact({ selectedProjectType }: ContactProps) {
             className="lg:col-span-7"
           >
             <div className="rounded-3xl border border-[#292929] bg-[#151515] p-6 sm:p-8 lg:p-10">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <div>
                 <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">
                   Send a Project Inquiry
                 </h3>
-                {emailBackendConfigured === false && (
-                  <p className="text-xs text-[#A3A3A3]">
-                    Direct email delivery not configured yet
-                  </p>
-                )}
+                <p className="mt-1.5 text-sm text-[#A3A3A3]">
+                  Type your query below to send it to Purab on WhatsApp and Email.
+                </p>
               </div>
 
               <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
@@ -432,33 +465,66 @@ export function Contact({ selectedProjectType }: ContactProps) {
                     </>
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>Prepare &amp; Send Inquiry</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}
                 </button>
 
-                {/* Honest Submission Feedback States */}
+                {/* Instant WhatsApp & Email actions synced with the form inputs */}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <a
+                    href={draftWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#B8FF32]/50 bg-[#0D0D0D] px-5 py-2.5 text-xs font-semibold text-[#B8FF32] transition-colors hover:bg-[#B8FF32] hover:text-[#050505]"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Send on WhatsApp</span>
+                  </a>
+                  <a
+                    href={draftMailtoUrl}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#292929] bg-[#0D0D0D] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#B8FF32] hover:text-[#B8FF32]"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>Send via Email</span>
+                  </a>
+                </div>
+
+                {/* Submission Feedback States */}
                 {submission.status === 'success' && (
                   <div
                     role="status"
-                    className="flex items-start gap-3 rounded-xl border border-[#B8FF32]/40 bg-[#0D0D0D] p-4 text-sm text-white"
+                    className="rounded-xl border border-[#B8FF32]/40 bg-[#0D0D0D] p-4 text-sm text-white"
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B8FF32]" aria-hidden="true" />
-                    <p>{submission.message}</p>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B8FF32]" aria-hidden="true" />
+                      <p className="leading-relaxed">{submission.message}</p>
+                    </div>
+                    <div className="mt-4">
+                      <a
+                        href={submission.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#B8FF32] px-4 py-2 text-xs font-semibold text-[#050505] hover:bg-[#D4FF78]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Also send on WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 )}
 
-                {(submission.status === 'unconfigured' || submission.status === 'error') && (
+                {submission.status === 'ready' && (
                   <div
-                    role="alert"
-                    className="rounded-xl border border-amber-400/40 bg-[#0D0D0D] p-4 text-sm"
+                    role="status"
+                    className="rounded-xl border border-[#B8FF32]/45 bg-[#0D0D0D] p-5 text-sm"
                   >
-                    <div className="flex items-start gap-3 text-amber-200">
-                      <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+                    <div className="flex items-start gap-3 text-white">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B8FF32]" aria-hidden="true" />
                       <p className="leading-relaxed">{submission.message}</p>
                     </div>
-                    <div className="mt-4 flex flex-wrap gap-3">
+                    <div className="mt-4 flex flex-wrap gap-2.5">
                       <a
                         href={draftWhatsappUrl}
                         target="_blank"
@@ -466,15 +532,32 @@ export function Contact({ selectedProjectType }: ContactProps) {
                         className="inline-flex items-center gap-2 rounded-full bg-[#B8FF32] px-4 py-2 text-xs font-semibold text-[#050505] hover:bg-[#D4FF78]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Send draft on WhatsApp</span>
+                        <span>Open WhatsApp ({SITE_CONFIG.contact.phoneDisplay})</span>
                       </a>
                       <a
                         href={draftMailtoUrl}
                         className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#151515] px-4 py-2 text-xs font-semibold text-white hover:border-[#B8FF32] hover:text-[#B8FF32]"
                       >
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Open in Email App</span>
+                        <span>Open Email ({SITE_CONFIG.contact.email})</span>
                       </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyDraft}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#151515] px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-colors hover:border-[#B8FF32]/60 hover:text-white cursor-pointer"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#B8FF32]" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Copy Message</span>
+                          </>
+                        )}
+                      </button>
                     </div>
                   </div>
                 )}

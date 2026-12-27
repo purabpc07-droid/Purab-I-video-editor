@@ -194,12 +194,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'REAL ESTATE EDITS',
     categoryLabel: 'REAL ESTATE EDITS',
     thumbnail: './src/assets/images/portfolio_property_reel_1798196506443.jpg',
-    videoUrl:
-      'https://d2b6stxjw39da8.cloudfront.net/80lol%2Ffile%2Ff497125aeb9714cd74f2de028cc117b0_5761b3b1ceb73d2c8944c97468ea201f.mp4?response-content-disposition=inline%3Bfilename%3D%22f497125aeb9714cd74f2de028cc117b0_5761b3b1ceb73d2c8944c97468ea201f.mp4%22%3B&response-content-type=video%2Fmp4&Expires=1798222427&Signature=WzSGpS1CWXy8M3RGl3ynTFiID0bM6W~KstidEFrA0~4boni07pwLMCs3E3fjt3zadl~CQ~PWVuwaZia370OXPA7xIw1stOYGbX1bnKollSbOEihD~tQNLxFXbDtIgRBzk1RIVxSgDOGZB8kNoUlRF2T2WoUr0LBStrOqitTIP1Xfs3395JpFKr8EWsuS88aKjdKszCfkQDV-ErdHXCTQ1LhTWEs-zm3N0LaZsLME3Vbhwb7PX~J3oeza6spI3v07q2GmNsH9~4HhfFhGfTXGisY6xe0~8P56CESrgRm-YbuZuBL~NmrF7D2BkqVwHh71DSuJhkdVaIsQcVktK1XJlA__&Key-Pair-Id=APKAJT5WQLLEOADKLHBQ',
+    videoUrl: './videos/urban-living-ugf-flat-tour.mp4',
     summary:
-      'Editable sample showcase representing architectural and real estate edits — smooth speed ramps, twilight color enhancement, and crisp vertical framing.',
+      'Real estate property walkthrough edit showcasing a brand new UGF flat with smooth pacing, crisp framing, and clean sound design.',
     deliverables: 'Property Reels · Color Grade · Clean Sound Design',
-    isSamplePlaceholder: true,
+    isSamplePlaceholder: false,
   },
   {
     id: '3d-motion-graphics-sample',
@@ -207,12 +206,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: '3D & MOTION GRAPHICS',
     categoryLabel: '3D & MOTION GRAPHICS',
     thumbnail: './src/assets/images/portfolio_motion_graphics_1798196506023.jpg',
-    videoUrl:
-      'https://d2fy7spvltzu3v.cloudfront.net/9swol%2Ffile%2Fd194c9a48fe657e3b21f6e558ed86686_cc02dfeffbf052c653709d19783d1a54.mp4?response-content-disposition=inline%3Bfilename%3D%22d194c9a48fe657e3b21f6e558ed86686_cc02dfeffbf052c653709d19783d1a54.mp4%22%3B&response-content-type=video%2Fmp4&Expires=1798222831&Signature=I65WGzJlpXRESiDlggzSiLBLFqMQIL9sA622~Rpb1E6q~JN1XxP7Fc3xcv3lErVLYLP67iy~nVp17q0cs3PRBbPofjZevqJxTsFHuaEK0i5SzagQp5pU~F8DOh0w9NV09O6zdpnmFGZkNf9WEwot3-~oiTTLXUo2gfSaVExzTE3QCPkWptjPLyVTr2jjos7R9zi94jgn56Z3Yiqlq1gulN1bRv5cguLKD6Iw4zu83KtwvJ3YFz7EvtuAffDPYkQZJZaf6FR-XemZVOo5TCdVQNuladsKhPf1FNJctXVKoh7L0R0wJ7HPjifdEvudi0r9ueDQmraCXhasB7LztJLqaw__&Key-Pair-Id=APKAJT5WQLLEOADKLHBQ',
+    videoUrl: './videos/evm-to-strong-room-3d-story.mp4',
     summary:
-      'Editable sample showcase representing 3D visuals, animated titles, dynamic transitions, and modern brand motion elements crafted for digital platforms.',
+      '3D motion graphics story edit illustrating the journey from EVM voting to the strong room with animated titles and dynamic visual polish.',
     deliverables: '3D Elements · Animated Titles · Transitions',
-    isSamplePlaceholder: true,
+    isSamplePlaceholder: false,
   },
   {
     id: 'cinematic-story-edits-sample',
@@ -220,7 +218,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'CINEMATIC STORY EDITS',
     categoryLabel: 'CINEMATIC STORY EDITS',
     thumbnail: './src/assets/images/portfolio_cinematic_edit_1798196507096.jpg',
-    videoUrl: 'https://cdn.savedly.net/wqynhhwz',
+    videoUrl: './videos/the-journey-rango-trolley-film.mp4',
     summary:
       'Cinematic brand story film edit for Rango Trolley.',
     deliverables: 'Narrative Cut · Film Look · Soundscape',
@@ -232,7 +230,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'AI-GENERATED EDITS',
     categoryLabel: 'AI-GENERATED EDITS',
     thumbnail: './src/assets/images/portfolio_ai_generated_edits_1798198753257.jpg',
-    videoUrl: 'https://cdn.savedly.net/9xh6hvfh',
+    videoUrl: './videos/virtual-presenter-mobile-cover-wholesale.mp4',
     summary:
       'AI-generated virtual presenter video edit for Mobile Cover Wholesale.',
     deliverables: 'Visual Synthesis · Editorial Cut · Finishing Grade',
@@ -244,7 +242,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
     thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
-    videoUrl: 'https://cdn.savedly.net/8vucrvxv',
+    videoUrl: './videos/amar-bakery-store-spotlight.mp4',
     summary:
       'Presenter-led store spotlight video edit showcasing Amar Bakery.',
     deliverables: 'Store Spotlight · Audio Polish · Clean Pacing',
@@ -256,7 +254,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
     thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
-    videoUrl: 'https://streamable.com/fyjihq',
+    videoUrl: './videos/market-insight-jio-ipo.mp4',
     summary:
       'Presenter-led market insight video edit covering the Jio IPO.',
     deliverables: 'Presenter-Led Edit · Audio Polish · Clean Pacing',
@@ -268,7 +266,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
     thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
-    videoUrl: 'https://cdn.savedly.net/kkxh74hf',
+    videoUrl: './videos/samsung-s25-offer-campaign.mp4',
     summary:
       'Presenter-led campaign edit for the Samsung S25 offer.',
     deliverables: 'Presenter-Led Edit · Look Polish · Sound Effects',
@@ -280,7 +278,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
     thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
-    videoUrl: 'https://cdn.savedly.net/cr66h5ww',
+    videoUrl: './videos/street-food-stories.mp4',
     summary:
       'Presenter-led and interview-style visual story highlighting street food.',
     deliverables: 'Story Edit · Audio Polish · Clean Pacing',
@@ -292,7 +290,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'PRESENTER-LED & INTERVIEW CONTENT',
     categoryLabel: 'PRESENTER-LED & INTERVIEW CONTENT',
     thumbnail: './src/assets/images/portfolio_presenter_interview_1798198753032.jpg',
-    videoUrl: 'https://cdn.savedly.net/2nmh7tm3',
+    videoUrl: './videos/inside-aahar-expo.mp4',
     summary:
       'Event coverage and presenter-led walkthrough from Inside Aahar Expo.',
     deliverables: 'Event Edit · Audio Polish · Clean Pacing',
@@ -304,7 +302,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
     thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
-    videoUrl: 'https://cdn.savedly.net/y8rauv47',
+    videoUrl: './videos/royal-silver-style-edit.mp4',
     summary:
       'Beat-synced music and transition style edit for Royal Silver.',
     deliverables: 'Beat Sync · Seamless Transitions · FX Polish',
@@ -316,7 +314,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
     thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
-    videoUrl: 'https://cdn.savedly.net/wxntm4qc',
+    videoUrl: './videos/colours-of-elegance.mp4',
     summary:
       'Stylized transition and rhythm edit titled Colours of Elegance.',
     deliverables: 'Beat Sync · Seamless Transitions · Color Polish',
@@ -328,7 +326,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
     thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
-    videoUrl: 'https://cdn.savedly.net/59wmttuk',
+    videoUrl: './videos/amar-bakery-launch-highlights.mp4',
     summary:
       'Dynamic launch highlight reel for Amar Bakery.',
     deliverables: 'Event Highlights · Rhythm Cuts · FX Polish',
@@ -340,7 +338,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'MUSIC & TRANSITION EDITS',
     categoryLabel: 'MUSIC & TRANSITION EDITS',
     thumbnail: './src/assets/images/portfolio_music_transition_1798198753822.jpg',
-    videoUrl: 'https://cdn.savedly.net/wckt8wc4',
+    videoUrl: './videos/rango-backpack-detail-showcase.mp4',
     summary:
       'Fast-paced detail showcase edit featuring the Rango Backpack.',
     deliverables: 'Match Cuts · Detail Pacing · Sound FX',
@@ -352,7 +350,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'PRODUCT EDITS',
     categoryLabel: 'PRODUCT EDITS',
     thumbnail: './src/assets/images/portfolio_product_edits_1798198753204.jpg',
-    videoUrl: 'https://cdn.savedly.net/jz6sgth5',
+    videoUrl: './videos/wholesale-bag-deals.mp4',
     summary:
       'Product showcase edit highlighting Wholesale Bag Deals.',
     deliverables: 'Product Film · Look Polish · Sound Effects',

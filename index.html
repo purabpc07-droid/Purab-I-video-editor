@@ -21,6 +21,47 @@
       content="Professional video editing, motion graphics, cinematic storytelling and creative visual content by Purab."
     />
     <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+    <style>
+      html, body {
+        background-color: #050505;
+        color: #ffffff;
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+      .boot-fallback {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+        opacity: 0;
+        animation: boot-reveal 0.35s ease 2.5s forwards;
+      }
+      .boot-fallback-card {
+        max-width: 460px;
+        border: 1px solid #292929;
+        background: #151515;
+        border-radius: 16px;
+        padding: 28px;
+        text-align: center;
+        line-height: 1.6;
+      }
+      .boot-fallback-card h1 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        color: #B8FF32;
+      }
+      .boot-fallback-card p {
+        margin: 0;
+        font-size: 14px;
+        color: #d4d4d4;
+      }
+      @keyframes boot-reveal {
+        to { opacity: 1; }
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,7 +70,19 @@
     />
   </head>
   <body class="bg-[#050505] text-white antialiased selection:bg-[#B8FF32] selection:text-[#050505]">
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-fallback">
+        <div class="boot-fallback-card">
+          <h1>Purab — Video Editor Portfolio</h1>
+          <p>
+            If this page stays here on GitHub Pages, open your repository
+            <strong>Settings &rarr; Pages &rarr; Build and deployment &rarr; Source</strong>
+            and choose <strong>GitHub Actions</strong>, then wait for
+            <strong>Deploy to GitHub Pages</strong> to finish.
+          </p>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

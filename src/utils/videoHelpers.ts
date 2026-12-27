@@ -9,7 +9,7 @@ export function getSafeVideoEmbed(rawUrl: string): VideoEmbedInfo | null {
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
 
-  if (trimmed.startsWith('/')) {
+  if (trimmed.startsWith('/') || trimmed.startsWith('./')) {
     return { type: 'video', src: trimmed, provider: 'direct' };
   }
 
