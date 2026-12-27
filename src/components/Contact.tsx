@@ -202,7 +202,7 @@ export function Contact({ selectedProjectType }: ContactProps) {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-[#292929]/70 bg-[#050505] py-24 sm:py-28 lg:py-32"
+      className="relative overflow-hidden border-t border-[#292929]/70 bg-[#050505] py-12 sm:py-28 lg:py-32"
     >
       {/* Subtle neon-green radial glow */}
       <div
@@ -215,7 +215,7 @@ export function Contact({ selectedProjectType }: ContactProps) {
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-start gap-7 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Heading & Direct Contact Actions */}
           <motion.div
             initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
@@ -229,20 +229,20 @@ export function Contact({ selectedProjectType }: ContactProps) {
               <span>Contact</span>
             </div>
 
-            <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+            <h2 className="mt-2 sm:mt-4 font-[family-name:var(--font-display)] text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]">
               Let&apos;s Create Something{' '}
               <span className="text-[#B8FF32]">Amazing</span> Together
             </h2>
 
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[#A3A3A3]">
+            <p className="mt-2.5 sm:mt-5 max-w-md text-xs sm:text-base leading-relaxed text-[#A3A3A3]">
               Have a project in mind? Let&apos;s turn your ideas into something extraordinary.
             </p>
 
             {/* Highlighted Direct Action Cards */}
-            <div className="mt-9 space-y-4">
+            <div className="mt-5 sm:mt-9 space-y-2.5 sm:space-y-4">
               <a
                 href={SITE_CONFIG.contact.phoneHref}
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-[#292929] bg-[#151515] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#B8FF32]"
+                className="group flex items-center justify-between gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[#292929] bg-[#151515] p-3.5 sm:p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#B8FF32]"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0D0D0D] text-[#B8FF32] transition-colors group-hover:bg-[#B8FF32] group-hover:text-[#050505]">
@@ -262,7 +262,7 @@ export function Contact({ selectedProjectType }: ContactProps) {
                 href={buildWhatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-2xl bg-[#B8FF32] p-5 text-[#050505] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#D4FF78]"
+                className="group flex items-center justify-between gap-3 sm:gap-4 rounded-xl sm:rounded-2xl bg-[#B8FF32] p-3.5 sm:p-5 text-[#050505] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#D4FF78]"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#050505] text-[#B8FF32]">
@@ -280,7 +280,7 @@ export function Contact({ selectedProjectType }: ContactProps) {
 
               <a
                 href={SITE_CONFIG.contact.emailHref}
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-[#292929] bg-[#151515] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#B8FF32]"
+                className="group flex items-center justify-between gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[#292929] bg-[#151515] p-3.5 sm:p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#B8FF32]"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0D0D0D] text-[#B8FF32] transition-colors group-hover:bg-[#B8FF32] group-hover:text-[#050505]">
@@ -306,17 +306,17 @@ export function Contact({ selectedProjectType }: ContactProps) {
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="rounded-3xl border border-[#292929] bg-[#151515] p-6 sm:p-8 lg:p-10">
+            <div className="rounded-2xl sm:rounded-3xl border border-[#292929] bg-[#151515] p-4 sm:p-8 lg:p-10">
               <div>
-                <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">
+                <h3 className="font-[family-name:var(--font-display)] text-lg sm:text-xl font-semibold text-white">
                   Send a Project Inquiry
                 </h3>
-                <p className="mt-1.5 text-sm text-[#A3A3A3]">
+                <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[#A3A3A3]">
                   Type your query below to send it to Purab on WhatsApp and Email.
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="mt-4 sm:mt-7 space-y-3.5 sm:space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label

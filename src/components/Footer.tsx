@@ -34,8 +34,8 @@ export function Footer({ onNavigateSection }: FooterProps) {
 
   return (
     <footer className="border-t border-[#292929] bg-[#0D0D0D]">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
-        <div className="grid gap-10 md:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:py-14 sm:px-8 lg:px-10">
+        <div className="grid gap-7 sm:gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
             <a
@@ -141,7 +141,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#292929] pt-7 text-xs text-[#A3A3A3] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 sm:mt-12 flex flex-col gap-2 sm:gap-3 border-t border-[#292929] pt-5 sm:pt-7 text-xs text-[#A3A3A3] sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 Purab. All Rights Reserved.</p>
           <p>Designed for visual clarity &amp; storytelling.</p>
         </div>

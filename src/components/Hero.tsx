@@ -17,7 +17,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip bg-[#050505] pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
+      className="relative overflow-x-clip bg-[#050505] pt-6 pb-10 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
     >
       {/* Subtle ambient lime glow */}
       <div
@@ -52,40 +52,68 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-center gap-6 sm:gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Typography & CTAs */}
           <div className="lg:col-span-6 xl:col-span-6">
-            <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-              animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-3 text-sm font-semibold tracking-[0.14em] uppercase text-[#B8FF32]"
-            >
-              <span className="h-[2px] w-10 bg-[#B8FF32]" aria-hidden="true" />
-              <span className="text-sm sm:text-base font-bold tracking-[0.14em] text-[#D4FF78] drop-shadow-[0_0_14px_rgba(184,255,50,0.5)]">
-                {SITE_CONFIG.heroLabel}
-              </span>
-            </motion.div>
+            {/* Mobile-only compact row pairing hero label/name with portrait */}
+            <div className="flex items-center justify-between gap-4 sm:block">
+              <div className="min-w-0 flex-1">
+                <motion.div
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+                  animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex items-center gap-2 sm:gap-3 text-sm font-semibold tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#B8FF32]"
+                >
+                  <span className="h-[2px] w-6 sm:w-10 bg-[#B8FF32] shrink-0" aria-hidden="true" />
+                  <span className="text-[11px] sm:text-base font-bold tracking-[0.12em] sm:tracking-[0.14em] text-[#D4FF78] drop-shadow-[0_0_14px_rgba(184,255,50,0.5)]">
+                    {SITE_CONFIG.heroLabel}
+                  </span>
+                </motion.div>
 
-            <motion.h1
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 24 }}
-              animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] leading-[0.95]"
-            >
-              <span className="block text-4xl sm:text-5xl lg:text-6xl text-white">
-                Hi, I&apos;m
-              </span>
-              <span className="mt-1 block text-7xl sm:text-8xl lg:text-[6.75rem] xl:text-[7.5rem] text-[#B8FF32]">
-                {SITE_CONFIG.displayFirstName}
-              </span>
-            </motion.h1>
+                <motion.h1
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, y: 24 }}
+                  animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-2.5 sm:mt-5 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] leading-[0.95]"
+                >
+                  <span className="block text-2xl sm:text-5xl lg:text-6xl text-white">
+                    Hi, I&apos;m
+                  </span>
+                  <span className="mt-0.5 sm:mt-1 block text-5xl sm:text-8xl lg:text-[6.75rem] xl:text-[7.5rem] text-[#B8FF32]">
+                    {SITE_CONFIG.displayFirstName}
+                  </span>
+                </motion.h1>
+              </div>
+
+              <motion.div
+                initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.94 }}
+                animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-[#B8FF32]/30 bg-[#050505] sm:hidden"
+              >
+                <img
+                  src={portraitSrc}
+                  alt="Purab — Video Editor and Visual Storyteller"
+                  referrerPolicy="no-referrer"
+                  onError={() => {
+                    if (portraitSrc !== SITE_CONFIG.assets.portraitFallback) {
+                      setPortraitSrc(SITE_CONFIG.assets.portraitFallback);
+                    }
+                  }}
+                  className="h-full w-full object-cover object-top"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#050505]/80 to-transparent"
+                  aria-hidden="true"
+                />
+              </motion.div>
+            </div>
 
             <motion.p
               initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
               animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 max-w-lg font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold leading-[1.2] tracking-tight text-white"
+              className="mt-3.5 sm:mt-6 max-w-lg font-[family-name:var(--font-display)] text-lg sm:text-3xl lg:text-[2.15rem] font-semibold leading-[1.2] tracking-tight text-white"
             >
               Turning Ideas into Impactful{' '}
               <span className="text-[#B8FF32]">Videos.</span>
@@ -95,7 +123,7 @@ export function Hero() {
               initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
               animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 max-w-xl text-base sm:text-[17px] leading-relaxed text-[#A3A3A3]"
+              className="mt-2.5 sm:mt-5 max-w-xl text-xs sm:text-[17px] leading-relaxed text-[#A3A3A3]"
             >
               {SITE_CONFIG.heroIntro}
             </motion.p>
@@ -104,24 +132,24 @@ export function Hero() {
               initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
               animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-5 sm:mt-9 flex flex-wrap items-center gap-2.5 sm:gap-4"
             >
               <button
                 type="button"
                 onClick={() => scrollToSection('portfolio')}
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#B8FF32] px-7 py-3.5 text-sm font-semibold text-[#050505] whitespace-nowrap transition-all duration-150 hover:bg-[#D4FF78] hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex min-h-10 sm:min-h-12 items-center gap-1.5 sm:gap-2.5 rounded-full bg-[#B8FF32] px-4 py-2 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#050505] whitespace-nowrap transition-all duration-150 hover:bg-[#D4FF78] hover:-translate-y-0.5 cursor-pointer"
               >
                 <span>View My Work</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => scrollToSection('contact')}
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[#292929] bg-[#0D0D0D] px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-all duration-150 hover:border-[#B8FF32] hover:text-[#B8FF32] hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex min-h-10 sm:min-h-12 items-center gap-1.5 sm:gap-2.5 rounded-full border border-[#292929] bg-[#0D0D0D] px-4 py-2 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap transition-all duration-150 hover:border-[#B8FF32] hover:text-[#B8FF32] hover:-translate-y-0.5 cursor-pointer"
               >
                 <span>Get In Touch</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               </button>
             </motion.div>
 
@@ -129,14 +157,14 @@ export function Hero() {
               initial={prefersReducedMotion ? undefined : { opacity: 0 }}
               animate={prefersReducedMotion ? undefined : { opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.44 }}
-              className="mt-8 text-xs font-medium tracking-wide text-[#A3A3A3]"
+              className="mt-4 sm:mt-8 text-[11px] sm:text-xs font-medium tracking-wide text-[#A3A3A3]"
             >
               {SITE_CONFIG.supportingTagline}
             </motion.p>
           </div>
 
-          {/* Right Column: Real Black-and-White Portrait Cutout */}
-          <div className="relative lg:col-span-6 xl:col-span-6 flex items-center justify-center">
+          {/* Right Column: Real Black-and-White Portrait Cutout (tablet & desktop unchanged) */}
+          <div className="hidden sm:flex relative lg:col-span-6 xl:col-span-6 items-center justify-center">
             {/* Subtle rotating orbital ring */}
             <motion.div
               className="pointer-events-none absolute h-[86%] w-[86%] max-w-[520px] rounded-full border border-[#B8FF32]/15"
