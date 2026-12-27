@@ -33,10 +33,21 @@ interface ContactProps {
   selectedProjectType: string;
 }
 
+const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${encodeURIComponent(
+  SITE_CONFIG.contact.email
+)}`;
+
 type SubmissionState =
   | { status: 'idle' }
   | { status: 'submitting' }
-  | { status: 'success'; message: string; whatsappUrl: string }
+  | { status: 'success'; message: string; whatsappUrl: string; draftText: string }
+  | {
+      status: 'needsActivation';
+      message: string;
+      whatsappUrl: string;
+      mailtoUrl: string;
+      draftText: string;
+    }
   | { status: 'ready'; message: string; draftText: string };
 
 function formatInquiryMessage(
@@ -58,9 +69,9 @@ export function Contact({ selectedProjectType }: ContactProps) {
   const [email, setEmail] = useState('');
   const [projectType, setProjectType] = useState<string>('Video Editing');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submission, setSubmission] = useState<SubmissionState>({ status: 'idle' });
-  const [emailBackendConfigured, setEmailBackendConfigured] = useState<boolean | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -68,23 +79,6 @@ export function Contact({ selectedProjectType }: ContactProps) {
       setProjectType(selectedProjectType);
     }
   }, [selectedProjectType]);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/contact/status')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && typeof data?.configured === 'boolean') {
-          setEmailBackendConfigured(data.configured);
-        }
-      })
-      .catch(() => {
-        // Leave null if unreachable; submit handler handles failure honestly.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const validateForm = (): Record<string, string> => {
     const errors: Record<string, string> = {};
@@ -112,42 +106,65 @@ export function Contact({ selectedProjectType }: ContactProps) {
       return;
     }
 
-    const formattedDraft = formatInquiryMessage(fullName, email, projectType, message);
+    const cleanName = fullName.trim();
+    const cleanEmail = email.trim();
+    const cleanMessage = message.trim();
+    const formattedDraft = formatInquiryMessage(cleanName, cleanEmail, projectType, cleanMessage);
     const whatsappHref = buildWhatsappUrl(formattedDraft);
+    const mailtoHref = buildMailtoUrl(
+      `Video Editing Inquiry — ${projectType}`,
+      formattedDraft
+    );
 
-    if (emailBackendConfigured !== true) {
+    // Silently ignore automated spam submissions
+    if (honeypot.trim().length > 0) {
       setSubmission({
-        status: 'ready',
+        status: 'success',
+        message: 'Inquiry sent to Purab! Tap below to also send it on WhatsApp.',
+        whatsappUrl: whatsappHref,
         draftText: formattedDraft,
-        message:
-          'Your query is ready to send! Tap both buttons below to send it directly to Purab on WhatsApp and Email.',
       });
+      setFullName('');
+      setEmail('');
+      setMessage('');
+      setHoneypot('');
       return;
     }
 
     setSubmission({ status: 'submitting' });
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(FORMSUBMIT_AJAX_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim(),
+          name: cleanName,
+          email: cleanEmail,
           projectType,
-          message: message.trim(),
+          message: cleanMessage,
+          _replyto: cleanEmail,
+          _subject: `New Project Inquiry — ${projectType} (${cleanName})`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '',
         }),
       });
 
       const payload = await response.json().catch(() => null);
+      const isSuccess =
+        response.ok &&
+        (payload?.success === true ||
+          String(payload?.success ?? '').toLowerCase() === 'true');
 
-      if (response.ok && payload?.ok) {
+      if (isSuccess) {
         setSubmission({
           status: 'success',
-          message:
-            payload.message ||
-            'Your query has been sent to Purab by email. For a faster reply, send it on WhatsApp too!',
+          message: `Your inquiry has been sent to ${SITE_CONFIG.contact.email}. Tap below to also send it directly to Purab on WhatsApp!`,
           whatsappUrl: whatsappHref,
+          draftText: formattedDraft,
         });
         setFullName('');
         setEmail('');
@@ -156,28 +173,30 @@ export function Contact({ selectedProjectType }: ContactProps) {
         return;
       }
 
-      if (payload?.fieldErrors && typeof payload.fieldErrors === 'object') {
-        setFieldErrors(payload.fieldErrors);
-        setSubmission({ status: 'idle' });
+      const responseMessage = typeof payload?.message === 'string' ? payload.message : '';
+      if (/activat/i.test(responseMessage)) {
+        setSubmission({
+          status: 'needsActivation',
+          message: `One-time email activation is pending for ${SITE_CONFIG.contact.email}. Check your inbox (and spam) for the FormSubmit activation link — once clicked, all future inquiries arrive automatically. You can still send this query right now via WhatsApp or Email below.`,
+          whatsappUrl: whatsappHref,
+          mailtoUrl: mailtoHref,
+          draftText: formattedDraft,
+        });
         return;
-      }
-
-      if (response.status === 503 || payload?.configured === false) {
-        setEmailBackendConfigured(false);
       }
 
       setSubmission({
         status: 'ready',
         draftText: formattedDraft,
         message:
-          'Direct email delivery is unavailable right now. Tap both buttons below to send your query directly to Purab on WhatsApp and Email.',
+          'Your query is ready to send! Tap below to send it directly to Purab on WhatsApp and Email.',
       });
     } catch {
       setSubmission({
         status: 'ready',
         draftText: formattedDraft,
         message:
-          'Your query is ready to send! Tap both buttons below to send it directly to Purab on WhatsApp and Email.',
+          'Your query is ready to send! Tap below to send it directly to Purab on WhatsApp and Email.',
       });
     }
   };
@@ -189,9 +208,9 @@ export function Contact({ selectedProjectType }: ContactProps) {
     prefilledDraftText
   );
 
-  const handleCopyDraft = async () => {
+  const handleCopyDraft = async (textToCopy?: string) => {
     try {
-      await navigator.clipboard.writeText(prefilledDraftText);
+      await navigator.clipboard.writeText(textToCopy ?? prefilledDraftText);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -312,11 +331,22 @@ export function Contact({ selectedProjectType }: ContactProps) {
                   Send a Project Inquiry
                 </h3>
                 <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[#A3A3A3]">
-                  Type your query below to send it to Purab on WhatsApp and Email.
+                  Your query goes straight to Purab&apos;s email, with instant WhatsApp handoff.
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} noValidate className="mt-4 sm:mt-7 space-y-3.5 sm:space-y-5">
+                {/* Hidden spam honeypot field */}
+                <input
+                  type="text"
+                  name="_honey"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -461,11 +491,11 @@ export function Contact({ selectedProjectType }: ContactProps) {
                   {submission.status === 'submitting' ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      <span>Sending...</span>
+                      <span>Sending inquiry...</span>
                     </>
                   ) : (
                     <>
-                      <span>Prepare &amp; Send Inquiry</span>
+                      <span>Send Inquiry</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}
@@ -501,7 +531,7 @@ export function Contact({ selectedProjectType }: ContactProps) {
                       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B8FF32]" aria-hidden="true" />
                       <p className="leading-relaxed">{submission.message}</p>
                     </div>
-                    <div className="mt-4">
+                    <div className="mt-4 flex flex-wrap gap-2.5">
                       <a
                         href={submission.whatsappUrl}
                         target="_blank"
@@ -509,8 +539,72 @@ export function Contact({ selectedProjectType }: ContactProps) {
                         className="inline-flex items-center gap-2 rounded-full bg-[#B8FF32] px-4 py-2 text-xs font-semibold text-[#050505] hover:bg-[#D4FF78]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Also send on WhatsApp</span>
+                        <span>Send on WhatsApp ({SITE_CONFIG.contact.phoneDisplay})</span>
                       </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyDraft(submission.draftText)}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#151515] px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-colors hover:border-[#B8FF32]/60 hover:text-white cursor-pointer"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#B8FF32]" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Copy Message</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {submission.status === 'needsActivation' && (
+                  <div
+                    role="status"
+                    className="rounded-xl border border-[#B8FF32]/45 bg-[#0D0D0D] p-5 text-sm"
+                  >
+                    <div className="flex items-start gap-3 text-white">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B8FF32]" aria-hidden="true" />
+                      <p className="leading-relaxed">{submission.message}</p>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2.5">
+                      <a
+                        href={submission.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#B8FF32] px-4 py-2 text-xs font-semibold text-[#050505] hover:bg-[#D4FF78]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Open WhatsApp ({SITE_CONFIG.contact.phoneDisplay})</span>
+                      </a>
+                      <a
+                        href={submission.mailtoUrl}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#151515] px-4 py-2 text-xs font-semibold text-white hover:border-[#B8FF32] hover:text-[#B8FF32]"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Open Email ({SITE_CONFIG.contact.email})</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyDraft(submission.draftText)}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#151515] px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-colors hover:border-[#B8FF32]/60 hover:text-white cursor-pointer"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#B8FF32]" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Copy Message</span>
+                          </>
+                        )}
+                      </button>
                     </div>
                   </div>
                 )}
@@ -543,7 +637,7 @@ export function Contact({ selectedProjectType }: ContactProps) {
                       </a>
                       <button
                         type="button"
-                        onClick={handleCopyDraft}
+                        onClick={() => handleCopyDraft(submission.draftText)}
                         className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#151515] px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-colors hover:border-[#B8FF32]/60 hover:text-white cursor-pointer"
                       >
                         {copied ? (
